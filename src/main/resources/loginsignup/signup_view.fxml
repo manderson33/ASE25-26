@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="loginsignup.SignupController"
+      alignment="CENTER" spacing="12" stylesheets="app.css" prefWidth="380" prefHeight="360">
+
+    <Label text="Create Account" styleClass="title"/>
+
+    <TextField fx:id="usernameField" promptText="Username"
+               prefWidth="250" maxWidth="260"/>
+    <TextField fx:id="emailField" promptText="Email"
+               prefWidth="250" maxWidth="260"/>
+    <PasswordField fx:id="passwordField" promptText="Password"
+                   prefWidth="250" maxWidth="260"/>
+    <PasswordField fx:id="confirmField" promptText="Confirm Password"
+                   prefWidth="250" maxWidth="260"/>
+    <Button text="Sign Up" onAction="#onSignup"/>
+    <Hyperlink text="Already have an account? Log in" onAction="#onGoToLogin"/>
+    <Label fx:id="messageLabel"/>
+</VBox>

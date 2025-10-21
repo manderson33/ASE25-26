@@ -1,0 +1,173 @@
+/* ==============
+   Auth UI Theme
+   ============== */
+
+/* Root theming (looked-up colors so you can reuse easily) */
+.auth-root {
+    -color-bg:            #f6f7fb;
+    -color-surface:       #ffffff;
+    -color-border:        #E6E8EE;
+    -color-shadow:        rgba(16, 24, 40, 0.08);
+    -color-text:          #1F2937;
+    -color-text-muted:    #6B7280;
+    -color-accent:        #2563EB;   /* primary (blue) */
+    -color-accent-hover:  #1D4ED8;
+    -color-accent-press:  #1E40AF;
+    -color-success:       #16A34A;
+    -color-error:         #DC2626;
+    -radius-lg:           16px;
+    -radius-sm:           10px;
+    -pad-lg:              20px;
+    -pad-sm:              12px;
+
+    -fx-background-color: -color-bg;
+    -fx-font-family: "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
+    -fx-text-fill: -color-text;
+}
+
+/* Optional dark mode: add style class "dark" to the root (e.g., scene.getRoot().getStyleClass().add("dark")) */
+.auth-root.dark {
+    -color-bg:           #0F172A;
+    -color-surface:      #111827;
+    -color-border:       #1F2937;
+    -color-shadow:       rgba(0, 0, 0, 0.35);
+    -color-text:         #E5E7EB;
+    -color-text-muted:   #9CA3AF;
+    -color-accent:       #60A5FA;
+    -color-accent-hover: #3B82F6;
+    -color-accent-press: #2563EB;
+}
+
+/* ---------- Card container ---------- */
+.card {
+    -fx-background-color: -color-surface;
+    -fx-background-radius: -radius-lg;
+    -fx-padding: 28px;
+    -fx-effect: dropshadow(gaussian, -color-shadow, 18, 0.2, 0, 6);
+    -fx-max-width: 420px;
+    -fx-spacing: 14px;
+    -fx-alignment: CENTER;
+    -fx-border-color: -color-border;
+    -fx-border-radius: -radius-lg;
+}
+
+/* ---------- Title & copy ---------- */
+.title {
+    -fx-font-size: 22px;
+    -fx-font-weight: 700;
+    -fx-text-fill: -color-text;
+}
+
+.subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: -color-text-muted;
+}
+
+/* ---------- Form layout ---------- */
+.form {
+    -fx-spacing: 10px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-max-width: 360px;
+}
+
+/* Group label + field for nice vertical rhythm */
+.form .field-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: -color-text-muted;
+}
+
+/* ---------- Inputs ---------- */
+.text-field, .password-field {
+
+    -fx-prompt-text-fill: derive(-color-text-muted, 0%);
+    -fx-pref-width: 260px;   /* fixed width */
+    -fx-max-width: 300px;    /* don't let it grow too wide */
+    -fx-min-width: 200px;    /* keep some minimum */
+}
+
+
+.auth-root.dark .text-field,
+.auth-root.dark .password-field {
+    -fx-background-color: #0B1220;
+    -fx-border-color: #1F2937;
+}
+
+/* Focus ring */
+.text-field:focused, .password-field:focused {
+    -fx-border-color: -color-accent;
+    -fx-border-width: 1.2px;
+    -fx-effect: dropshadow(gaussian, rgba(37,99,235,0.25), 10, 0.3, 0, 2);
+}
+
+/* Invalid state (set in code: node.getStyleClass().add("invalid")) */
+.invalid {
+    -fx-border-color: -color-error !important;
+}
+
+/* ---------- Primary button ---------- */
+.btn-primary {
+    -fx-background-color: -color-accent;
+    -fx-text-fill: white;
+    -fx-font-weight: 600;
+    -fx-padding: 10px 14px;
+    -fx-background-radius: -radius-sm;
+    -fx-cursor: hand;
+    -fx-alignment: CENTER;
+}
+
+.btn-primary:hover {
+    -fx-background-color: -color-accent-hover;
+}
+
+.btn-primary:pressed {
+    -fx-background-color: -color-accent-press;
+}
+
+/* ---------- Ghost / secondary button (if you add one) ---------- */
+.btn-ghost {
+    -fx-background-color: transparent;
+    -fx-text-fill: -color-accent;
+    -fx-font-weight: 600;
+    -fx-padding: 8px 12px;
+    -fx-background-radius: -radius-sm;
+    -fx-border-color: -color-accent;
+    -fx-border-radius: -radius-sm;
+}
+
+.btn-ghost:hover {
+    -fx-background-color: rgba(37, 99, 235, 0.08);
+}
+
+/* ---------- Hyperlink ---------- */
+.hyperlink {
+    -fx-text-fill: -color-accent;
+    -fx-underline: false;
+    -fx-font-size: 12px;
+    -fx-padding: 4px 0 0 0;
+}
+.hyperlink:hover {
+    -fx-underline: true;
+}
+
+/* ---------- Feedback labels ---------- */
+.message-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: -color-text-muted;
+}
+.message-label.success {
+    -fx-text-fill: -color-success;
+}
+.message-label.error {
+    -fx-text-fill: -color-error;
+}
+
+/* ---------- Spacers ---------- */
+.spacer-sm { -fx-min-height: 6px; }
+.spacer-md { -fx-min-height: 12px; }
+.spacer-lg { -fx-min-height: 18px; }
+
+/* ---------- Utility for centering the card on the scene ---------- */
+.screen-center {
+    -fx-alignment: CENTER;
+    -fx-padding: 40px;
+}

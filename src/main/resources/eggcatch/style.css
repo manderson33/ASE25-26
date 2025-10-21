@@ -1,0 +1,15 @@
+.game-pane {
+    -fx-background-color: linear-gradient(to bottom, #87ceeb, #ffffff);
+}
+
+.score-label {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+}
+
+.timer-label {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ff4500;
+}

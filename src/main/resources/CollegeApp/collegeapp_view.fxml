@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+
+<AnchorPane prefHeight="600.0" prefWidth="400.0" stylesheets="@collegeapp.css" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="CollegeApp.CollegeAppController">
+   <children>
+      <VBox layoutX="24.0" layoutY="11.0" prefHeight="578.0" prefWidth="356.0">
+         <children>
+            <Label prefHeight="60.0" prefWidth="306.0" text="Select a program you are enrolled in:">
+               <font>
+                  <Font size="18.0" />
+               </font>
+            </Label>
+            <HBox prefHeight="54.0" prefWidth="356.0">
+               <children>
+                  <CheckBox fx:id="chkIB" mnemonicParsing="false" onAction="#chkIBSelect" prefHeight="51.0" prefWidth="81.0" text="IB">
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                  </CheckBox>
+                  <ImageView fitHeight="54.0" fitWidth="101.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@IB_logo.gif" />
+                     </image>
+                  </ImageView>
+               </children>
+               <padding>
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+               </padding>
+            </HBox>
+            <HBox prefHeight="61.0" prefWidth="356.0">
+               <children>
+                  <CheckBox fx:id="chkAP" mnemonicParsing="false" onAction="#chkAPSelect" prefHeight="54.0" prefWidth="83.0" text="AP">
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                  </CheckBox>
+                  <ImageView fitHeight="59.0" fitWidth="95.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@acorn.jpg" />
+                     </image>
+                  </ImageView>
+               </children>
+               <padding>
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+               </padding>
+            </HBox>
+            <Separator prefWidth="200.0" />
+            <Label prefHeight="49.0" prefWidth="357.0" text="Where are you to college?">
+               <font>
+                  <Font size="18.0" />
+               </font>
+            </Label>
+            <RadioButton fx:id="radNA" mnemonicParsing="false" onAction="#radNASelect" prefHeight="45.0" prefWidth="181.0" text="North America">
+               <font>
+                  <Font size="18.0" />
+               </font>
+               <toggleGroup>
+                  <ToggleGroup fx:id="regionGroup" />
+               </toggleGroup>
+            </RadioButton>
+            <RadioButton fx:id="radEU" mnemonicParsing="false" onAction="#radEUSelect" prefHeight="43.0" prefWidth="182.0" text="Europe" toggleGroup="$regionGroup">
+               <font>
+                  <Font size="18.0" />
+               </font>
+            </RadioButton>
+            <RadioButton fx:id="radAS" mnemonicParsing="false" onAction="#radASSelect" prefHeight="46.0" prefWidth="184.0" text="Asia" toggleGroup="$regionGroup">
+               <font>
+                  <Font size="18.0" />
+               </font>
+            </RadioButton>
+            <Separator prefWidth="200.0" />
+            <TextArea fx:id="txtResult" prefHeight="218.0" prefWidth="356.0" wrapText="true" />
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>
